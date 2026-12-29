@@ -2,56 +2,143 @@
 <html>
 <head>
 <title>Yorr Ollivia</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
 <style>
-body{background:#0a0a0a;color:white;font-family:sans-serif;margin:0;overflow:hidden;text-align:center}
-#hint{position:fixed;top:15px;left:15px;font-size:12px;opacity:.7;border:1px solid #555;padding:8px 12px;border-radius:20px}
-#mekar{position:fixed;top:15px;right:15px;background:none;color:#ffb347;border:1px solid #ffb347;padding:10px 18px;border-radius:20px}
-#bunga{font-size:170px;margin-top:28vh;cursor:grab;transition:transform .1s;animation:mekar 1.5s ease}
-@keyframes mekar{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
-.petal{position:fixed;top:-20px;animation:jatuh linear infinite;opacity:.8}
-@keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}
-#wa{position:fixed;right:20px;bottom:25px;width:65px;height:65px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;text-decoration:none;border:4px dotted white}
-#credit{position:fixed;bottom:8px;width:100%;font-size:11px;opacity:.5}
+body{margin:0;background:#080604;overflow:hidden;font-family:sans-serif;color:white}
+#hint{position:fixed;top:14px;left:14px;font-size:12px;border:1px solid #665;padding:8px 14px;border-radius:20px;opacity:.8;z-index:2}
+#mekar{position:fixed;top:14px;right:14px;background:none;color:#ffb347;border:1px solid #ffb347;padding:10px 18px;border-radius:20px;z-index:2}
+#wa{position:fixed;right:18px;bottom:28px;width:64px;height:64px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;border:5px dotted white;z-index:2}
+#credit{position:fixed;bottom:8px;width:100%;text-align:center;font-size:11px;opacity:.5;z-index:2}
+canvas{display:block}
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-
-<div id="hint">geser buat muter</div>
-<button id="mekar" onclick="mekarLagi()">↻ mekar lagi</button>
-
-<div id="bunga">💐</div>
-
+<div id="hint">geser buat muter · cubit buat zoom</div>
+<button id="mekar" onclick="mekar()">↻ mekar lagi</button>
 <a id="wa" href="https://wa.me/6283844183164?text=Halo%20Yorr%2C%20aku%20dari%20web%20bungamu" target="_blank">💬</a>
 <div id="credit">by Yorr Ollivia</div>
 
 <script>
-let bunga=document.getElementById('bunga');
-let putar=0,awalX=0,diseret=false;
+let scene=new THREE.Scene();
+let camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+camera.position.z=11;
+let renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setSize(innerWidth,innerHeight);
+document.body.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0xffffff,.9));
+let light=new THREE.PointLight(0xffe0b3,1.2);light.position.set(4,5,6);scene.add(light);
 
-bunga.addEventListener('touchstart',e=>{diseret=true;awalX=e.touches[0].clientX});
-window.addEventListener('touchmove',e=>{
-  if(!diseret)return;
-  putar+=(e.touches[0].clientX-awalX)/2;
-  awalX=e.touches[0].clientX;
-  bunga.style.transform=`rotateY(${putar}deg)`;
+let buket=new THREE.Group();scene.add(buket);
+let bungaList=[];
+
+function bikinBunga(x,y,z,skala){
+  let g=new THREE.Group();g.position.set(x,y,z);
+  // tangkai
+  let tangkai=new THREE.Mesh(
+    new THREE.CylinderGeometry(.035,.035,3.4,8),
+    new THREE.MeshStandardMaterial({color:0x1e7a2e})
+  );
+  tangkai.position.set(-x*.45,-1.7,-z);tangkai.rotation.z=x*.14;g.add(tangkai);
+  // daun
+  let daun=new THREE.Mesh(
+    new THREE.SphereGeometry(.45,12,8),
+    new THREE.MeshStandardMaterial({color:0x2e8b3a})
+  );
+  daun.scale.set(1,.35,.15);daun.position.set(x>0?.55:-.55,-.35,-.15);
+  daun.rotation.z=x>0?-.5:.5;g.add(daun);
+  // kepala bunga
+  let kepala=new THREE.Group();g.add(kepala);
+  let tengah=new THREE.Mesh(
+    new THREE.SphereGeometry(.30,20,16),
+    new THREE.MeshStandardMaterial({color:0xf5a623,roughness:.8})
+  );
+  tengah.scale.z=.55;kepala.add(tengah);
+  for(let i=0;i<18;i++){
+    let sudut=i/18*Math.PI*2;
+    let kelopak=new THREE.Mesh(
+      new THREE.SphereGeometry(.42,12,8),
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.6})
+    );
+    kelopak.scale.set(.32,1,.08);
+    kelopak.position.set(Math.cos(sudut)*.48,Math.sin(sudut)*.48,-.08);
+    kelopak.rotation.z=sudut-Math.PI/2;
+    kepala.add(kelopak);
+  }
+  g.scale.setScalar(skala);
+  buket.add(g);bungaList.push(kepala);
+  return g;
+}
+
+// susunan buket bentuk hati kayak di video
+[[-1.5,1.5,0,1],[-.5,1.9,.2,1.1],[.6,1.9,.2,1.1],[1.6,1.4,0,1],
+ [-1.7,.5,.3,1.1],[-.6,.8,.5,1.25],[.6,.8,.5,1.25],[1.7,.5,.3,1.1],
+ [-1,-.4,.4,1.05],[0,-.2,.6,1.2],[1,-.4,.4,1.05]
+].forEach(p=>bikinBunga(p[0],p[1],p[2],p[3]));
+
+// pita kotak-kotak
+let c=document.createElement('canvas');c.width=c.height=64;
+let ctx=c.getContext('2d');ctx.fillStyle='#f7c873';ctx.fillRect(0,0,64,64);
+ctx.fillStyle='#fff3d6';ctx.fillRect(0,0,32,32);ctx.fillRect(32,32,32,32);
+let tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(3,2);
+let matPita=new THREE.MeshStandardMaterial({map:tex});
+[-1,1].forEach(s=>{
+  let loop=new THREE.Mesh(new THREE.TorusGeometry(.75,.30,14,28),matPita);
+  loop.position.set(s*.95,-2.15,.55);loop.scale.set(1.25,.75,.55);loop.rotation.z=s*.25;buket.add(loop);
+  let ekor=new THREE.Mesh(new THREE.BoxGeometry(.55,1.15,.12),matPita);
+  ekor.position.set(s*.45,-3.05,.5);ekor.rotation.z=s*.22;buket.add(ekor);
 });
-window.addEventListener('touchend',()=>diseret=false);
+let simpul=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),matPita);
+simpul.position.set(0,-2.15,.75);simpul.scale.z=.7;buket.add(simpul);
+buket.position.y=.7;
 
-function mekarLagi(){
-  bunga.style.animation='none';
-  setTimeout(()=>bunga.style.animation='mekar 1.5s ease',10);
+// kelopak jatuh
+let petals=[];
+for(let i=0;i<45;i++){
+  let p=new THREE.Mesh(new THREE.SphereGeometry(.07,8,6),
+    new THREE.MeshBasicMaterial({color:0xfff2dd,transparent:true,opacity:.85}));
+  p.scale.set(1.6,.5,.2);
+  p.position.set((Math.random()-.5)*10,Math.random()*9-4,(Math.random()-.5)*4);
+  scene.add(p);petals.push(p);
 }
 
-for(let i=0;i<25;i++){
-  let p=document.createElement('div');
-  p.className='petal';p.innerText='🌸';
-  p.style.left=Math.random()*100+'vw';
-  p.style.fontSize=(10+Math.random()*14)+'px';
-  p.style.animationDuration=(4+Math.random()*6)+'s';
-  p.style.animationDelay=Math.random()*5+'s';
-  document.body.appendChild(p);
+let bloom=0;
+function mekar(){bloom=0}
+mekar();
+
+// geser muter + cubit zoom
+let drag=false,px=0,py=0,rotY=0,rotX=0,jarak=0;
+addEventListener('touchstart',e=>{drag=true;px=e.touches[0].clientX;py=e.touches[0].clientY;
+  if(e.touches.length==2)jarak=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)});
+addEventListener('touchmove',e=>{
+  if(e.touches.length==2){
+    let j=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    camera.position.z=Math.max(6,Math.min(16,camera.position.z-(j-jarak)*.03));jarak=j;return;
+  }
+  if(!drag)return;
+  rotY+=(e.touches[0].clientX-px)*.012;
+  rotX+=(e.touches[0].clientY-py)*.008;
+  rotX=Math.max(-.7,Math.min(.7,rotX));
+  px=e.touches[0].clientX;py=e.touches[0].clientY;
+});
+addEventListener('touchend',()=>drag=false);
+
+function animate(){
+  requestAnimationFrame(animate);
+  if(bloom<1)bloom+=.012;
+  let s=bloom*bloom*(3-2*bloom);
+  bungaList.forEach((b,i)=>{
+    let t=Math.max(0,Math.min(1,s*1.4-i*.035));
+    b.scale.setScalar(.15+.85*t);
+    b.rotation.x=(1-t)*.9;
+  });
+  buket.rotation.y=rotY;
+  buket.rotation.x=rotX;
+  petals.forEach(p=>{p.position.y-=.018;p.rotation.z+=.03;p.position.x+=Math.sin(Date.now()*.001+p.position.y)*.004;
+    if(p.position.y<-5)p.position.y=5});
+  renderer.render(scene,camera);
 }
+animate();
 </script>
 </body>
 </html>
