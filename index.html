@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Yorr Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#111;color:white;font-family:sans-serif;text-align:center;padding:20px}
+input{width:90%;padding:14px;border-radius:10px;border:none;margin:8px 0}
+button{background:#fe2c55;color:white;border:none;padding:14px 25px;border-radius:10px;font-weight:bold}
+.card{background:#222;margin:10px;padding:10px;border-radius:12px;display:flex;gap:10px;text-align:left;align-items:center}
+.card img{width:60px;border-radius:8px}
+a{color:#25f4ee}
+</style>
+</head>
+<body>
+<h1>🎵 Yorr Tools</h1>
+
+<h3>Download TikTok Tanpa WM</h3>
+<input id="link" placeholder="Paste link TikTok di sini">
+<br><button onclick="download()">DOWNLOAD</button>
+<div id="hasil"></div>
+
+<hr>
+<h3>Cari & Play Lagu</h3>
+<input id="lagu" placeholder="Cari lagu... misal: Hindia">
+<br><button onclick="cari()">CARI LAGU</button>
+<div id="musik"></div>
+
+<script>
+async function download(){
+  let link=document.getElementById('link').value;
+  document.getElementById('hasil').innerHTML='Loading...';
+  let r=await fetch('/api/download?url='+encodeURIComponent(link));
+  let d=await r.json();
+  if(d.video){
+    document.getElementById('hasil').innerHTML=
+    `<p>${d.title}</p><video src="${d.video}" controls width="280"></video><br><a href="${d.video}" download>⬇️ Download Video</a>`;
+  }else{
+    document.getElementById('hasil').innerHTML='Gagal, linknya bener ga?';
+  }
+}
+async function cari(){
+  let q=document.getElementById('lagu').value;
+  let r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&media=music&limit=10');
+  let d=await r.json();
+  document.getElementById('musik').innerHTML=d.results.map(x=>`
+    <div class="card">
+      <img src="${x.artworkUrl100}">
+      <div><b>${x.trackName}</b><br>${x.artistName}<br>
+      <audio controls src="${x.previewUrl}"></audio></div>
+    </div>`).join('');
+}
+</script>
+</body>
+</html>
