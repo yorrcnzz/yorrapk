@@ -214,5 +214,42 @@ document.getElementById("nokos").innerHTML = nokos.map(text => {
   return `<pre>${text}</pre><a class="btn" href="${wa("HALO KAK YORR AKU MAU BELI NOKOSNYA\n" + text)}">🛒 Order Nokos Server #${server}</a>`;
 }).join("");
 </script>
+<div class="box">
+<pre>`📌 Diskon Sewa Bot YorrShop 📌`
+
+Prince Diskon Bot Sewa</pre>
+<div id="sewa"></div>
+<pre>Untuk partner dan tangan kanan yorrofficial tidak ada diskon ya gays.
+
+🔗 System Node js &amp; all test system : <a href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17">https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17</a>
+🔗 Channel YorrOfficial : <a href="https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s">https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s</a>
+🔗 Testimoni YorrOfficial : <a href="https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k">https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k</a>
+🔗 Owner Number Only : <a href="https://wa.me/6283844183164">https://wa.me/6283844183164</a>
+🔗 Donasi to Owner : <a href="https://saweria.co/yorrdev">saweria.co/yorrdev</a>
+🔗 Wesite lainnya : <a href="https://msha.ke/yorrofficialhq">https://msha.ke/yorrofficialhq</a>
+🔗 Only Telegram : <a href="https://t.me/YorrMD">https://t.me/YorrMD</a>
+&gt; YorrMD</pre>
+</div>
+
+<script>
+const sewa = [
+"> 5 hari harga 3,000rb",
+"> 10 hari harga 5,000rb",
+"> 15 hari harga 7,000rb",
+"> 20 hari harga 10,000rb",
+"> 25 hari harga 12,000rb",
+"> 30 hari harga 15,000rb",
+"> Permanent harga 25,000rb",
+"> Jadi owner bot 27,000rb",
+"> Jadi bot permanent 20,000rb",
+"> Partner yorrofficial 100,000rb",
+"> Tangan kanan yorrofficial 110,000rb"
+];
+
+document.getElementById("sewa").innerHTML = sewa.map(text => {
+  const nama = text.replace("> ","");
+  return `<pre>${text}</pre><a class="btn" href="${wa("HALO KAK YORR AKU MAU SEWA BOT\n" + text)}">🛒 Order ${nama}</a>`;
+}).join("");
+</script>
 </body>
 </html>
