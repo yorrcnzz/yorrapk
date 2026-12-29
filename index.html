@@ -316,5 +316,19 @@ const bgv = document.getElementById("bgvideo");
 bgv.src = "https://files.catbox.moe/uq956d.mp4";
 bgv.play();
 </script>
+<script>
+const v3 = document.getElementById("bgvideo");
+v3.style.zIndex = "0";
+
+const lapis3 = v3.nextElementSibling;
+lapis3.style.zIndex = "1";
+lapis3.style.background = "transparent";
+
+document.querySelectorAll(".box").forEach(k => {
+  k.style.position = "relative";
+  k.style.zIndex = "2";
+  k.style.background = "#170d2b";
+});
+</script>
 </body>
 </html>
