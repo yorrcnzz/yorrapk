@@ -330,5 +330,31 @@ document.querySelectorAll(".box").forEach(k => {
   k.style.background = "#170d2b";
 });
 </script>
+<script>
+const v4 = document.getElementById("bgvideo");
+if(v4){
+  v4.style.display = "none";
+  v4.nextElementSibling.style.display = "none";
+}
+
+document.body.style.background = "url('https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1080&auto=format&fit=crop') center/cover fixed";
+
+document.querySelectorAll(".box").forEach(k => {
+  k.style.position = "relative";
+  k.style.zIndex = "2";
+  k.style.background = "#170d2b";
+});
+
+const gaya = document.createElement("style");
+gaya.innerHTML = "@keyframes jatuh{0%{transform:translateY(-10vh) rotate(0deg)}100%{transform:translateY(110vh) rotate(360deg)}}";
+document.head.appendChild(gaya);
+
+for(let i=0;i<25;i++){
+  const p = document.createElement("div");
+  p.innerText = "🌸";
+  p.style.cssText = "position:fixed;top:0;z-index:3;pointer-events:none;animation:jatuh linear infinite;left:" + Math.random()*100 + "vw;font-size:" + (14+Math.random()*18) + "px;animation-duration:" + (6+Math.random()*7) + "s;animation-delay:-" + Math.random()*10 + "s";
+  document.body.appendChild(p);
+}
+</script>
 </body>
 </html>
