@@ -251,5 +251,39 @@ document.getElementById("sewa").innerHTML = sewa.map(text => {
   return `<pre>${text}</pre><a class="btn" href="${wa("HALO KAK YORR AKU MAU SEWA BOT\n" + text)}">🛒 Order ${nama}</a>`;
 }).join("");
 </script>
+<div id="menu" style="position:fixed;top:0;left:0;right:0;background:#170d2b;border-bottom:1px solid #8b2eff;padding:10px;text-align:center;z-index:999">
+  <button onclick="tampil('semua')" style="background:#8b2eff;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:bold;margin:2px">🏠 Semua</button>
+  <button onclick="tampil('panel')" style="background:#8b2eff;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:bold;margin:2px">📌 Panel</button>
+  <button onclick="tampil('nokos')" style="background:#8b2eff;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:bold;margin:2px">🍃 Nokos</button>
+  <button onclick="tampil('sewa')" style="background:#8b2eff;color:white;border:0;padding:10px 14px;border-radius:999px;font-weight:bold;margin:2px">🤖 Sewa Bot</button>
+</div>
+
+<script>
+const kotak = document.querySelectorAll(".box");
+const menuPanel = [...kotak].find(k => k.innerText.includes("Marketing YorrShop Panel"));
+const menuNokos = [...kotak].find(k => k.innerText.includes("open nokos"));
+const menuSewa = [...kotak].find(k => k.innerText.includes("Diskon Sewa Bot"));
+
+function tampil(menu){
+  [menuPanel, menuNokos, menuSewa].forEach(k => {
+    if(k) k.style.display = "block";
+  });
+
+  if(menu === "panel"){
+    if(menuNokos) menuNokos.style.display = "none";
+    if(menuSewa) menuSewa.style.display = "none";
+  }
+  if(menu === "nokos"){
+    if(menuPanel) menuPanel.style.display = "none";
+    if(menuSewa) menuSewa.style.display = "none";
+  }
+  if(menu === "sewa"){
+    if(menuPanel) menuPanel.style.display = "none";
+    if(menuNokos) menuNokos.style.display = "none";
+  }
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
 </body>
 </html>
