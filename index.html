@@ -1,68 +1,200 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-<title>Yorr Ollivia</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YorrShop - Promosi</title>
 <style>
-body{margin:0;background:#080604;overflow:hidden;font-family:sans-serif;color:white}
-#hint{position:fixed;top:14px;left:14px;font-size:12px;border:1px solid #665;padding:8px 14px;border-radius:20px;opacity:.8;z-index:2}
-#putar{position:fixed;top:14px;right:14px;background:none;color:#ff4dff;border:1px solid #ff4dff;padding:10px 18px;border-radius:20px;z-index:2}
-#wa{position:fixed;right:18px;bottom:28px;width:64px;height:64px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;border:5px dotted white;z-index:2}
-#credit{position:fixed;bottom:8px;width:100%;text-align:center;font-size:11px;opacity:.5;z-index:2}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0614;color:white;padding:20px}
+.box{max-width:800px;margin:0 auto 25px;background:#170d2b;border:1px solid #8b2eff;border-radius:18px;padding:25px}
+pre{white-space:pre-wrap;word-wrap:break-word;line-height:1.7;font-family:Arial,sans-serif;font-size:15px}
+a{color:#c99aff;word-break:break-all}
+.btn{display:block;text-align:center;background:#8b2eff;color:white;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:12px}
+img{width:100%;display:block}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
-<div id="hint">geser buat muter · cubit buat zoom</div>
-<button id="putar" onclick="auto=!auto">↻ auto putar</button>
-<a id="wa" href="https://wa.me/6283844183164?text=Halo%20Yorr" target="_blank">💬</a>
-<div id="credit">by Yorr Ollivia</div>
 
-<script>
-let scene=new THREE.Scene();
-let camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
-camera.position.z=10;
-let renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-renderer.setSize(innerWidth,innerHeight);
-document.body.appendChild(renderer.domElement);
-scene.add(new THREE.AmbientLight(0xffffff,1.1));
+<div class="box" style="padding:0;overflow:hidden">
+<img src="banner.jpg">
+</div>
 
-let texture=new THREE.TextureLoader().load('foto.jpg');
-let bahan=new THREE.MeshBasicMaterial({map:texture});
+<div class="box">
+<pre>Kebutuhan kamu YORR solusinya
 
-// kotak 3D, lebar 5.5 tinggi 3.2 tebal 3.2, semua sisi foto lu
-let kotak=new THREE.Mesh(new THREE.BoxGeometry(5.5,3.2,3.2),bahan);
-scene.add(kotak);
+Owner:
+<a href="https://wa.me/6285134386275">https://wa.me/6285134386275</a>
 
-// garis pinggir ungu biar kotaknya keliatan
-let pinggir=new THREE.LineSegments(
-  new THREE.EdgesGeometry(kotak.geometry),
-  new THREE.LineBasicMaterial({color:0xff4dff})
-);
-kotak.add(pinggir);
+Channel YorrOfficial:
+<a href="https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s">https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s</a>
 
-let auto=true,drag=false,px=0,py=0,jarak=0;
-addEventListener('touchstart',e=>{drag=true;auto=false;px=e.touches[0].clientX;py=e.touches[0].clientY;
- if(e.touches.length==2)jarak=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)});
-addEventListener('touchmove',e=>{
- if(e.touches.length==2){
-   let j=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-   camera.position.z=Math.max(6,Math.min(16,camera.position.z-(j-jarak)*.03));jarak=j;return;
- }
- if(!drag)return;
- kotak.rotation.y+=(e.touches[0].clientX-px)*.012;
- kotak.rotation.x+=(e.touches[0].clientY-py)*.012;
- px=e.touches[0].clientX;py=e.touches[0].clientY;
-});
-addEventListener('touchend',()=>drag=false);
+Channel Info Script:
+<a href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17">https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17</a>
 
-function animate(){
- requestAnimationFrame(animate);
- if(auto){kotak.rotation.y+=.012;kotak.rotation.x=Math.sin(Date.now()*.001)*.25}
- kotak.position.y=Math.sin(Date.now()*.002)*.18;
- renderer.render(scene,camera);
-}
-animate();
-</script>
+Channel Testimoni YorrShop:
+<a href="https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k">https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k</a>
+
+Grup Khusus Main Bot:
+<a href="https://chat.whatsapp.com/F9v8KqLmuX2ICj5tA2hQmO">https://chat.whatsapp.com/F9v8KqLmuX2ICj5tA2hQmO</a>
+
+Telegram/Bot:
+<a href="https://t.me/YorrOfficialShop_Bot">t.me/YorrOfficialShop_Bot</a></pre>
+</div>
+
+<div class="box">
+<pre>🛒 Marketing YorrShop Panel,Vps,Python dll 
+
+📌 Panel Public Cocok Untuk Run Sc Berat
+*`•3GB PANEL•`*
+- produk : yorr panel public
+- ram : 3gb
+- cpu limit : 100%
+- ram memory : 3048 mb
+- storage : 5500 mb
+- harga panel : 6,500Rb
+*`•4GB PANEL•`*
+- produk : yorr panel public
+- ram : 4gb
+- cpu limit : 125%
+- ram memory : 4048 mb
+- to produk : yorrollivia
+- storage : 6548 mb
+- harga panel : 7,500Rb
+*`•5GB PANEL•`*
+- produk : yorr panel public
+- ram : 5gb
+- cpu limit : 160%
+- ram memory : 5048 mb
+- storage : 7544
+- harga panel : 8,000Rb
+*`•6GB PANEL•`*
+- produk : yorr panel public
+- ram : 6gb
+- cpu limit : 180%
+- ram memory : 6048 mb
+- to produk : yorrollivia
+- storage : 8528 mb
+- harga panel : 9,500Rb
+*`•7GB PANEL•`*
+- produk : yorr panel public
+- ram : 7gb
+- cpu limit : 220%
+- ram memory : 7048 mb
+- storage : 10579
+- harga panel : 11,000Rb
+*`•8GB PANEL•`*
+- produk : yorr panel public
+- ram : 8gb
+- cpu limit : 250%
+- ram memory : 8049 mb
+- storage : 11700 mb
+- harga panel : 12,500Rb
+*`•UNLI PANEL•`*
+- produk : yorr panel public
+- ram : unlimited
+- cpu limit : 290%
+- ram memory : unlimited
+- storage : unlimited
+- harga panel : 16,500Rb
+📂 Harga tinggi kualitas lebih tinggi 
+📢 mau order ? Hubungi nomor dibawah
+🔗<a href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17">https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17</a>
+🔗<a href="https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s">https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s</a>
+🔗<a href="https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k">https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k</a></pre>
+<a class="btn" href="https://wa.me/6285134386275">📲 Order Panel ke Owner</a>
+</div>
+
+<div class="box">
+<pre>🍃 *Y O R R  O F F C* open nokos
+*`halo teman-teman di saat ini aku sudah open nokos yaa jadi yang mau order nokos silahkan hubungi aku`*
+
+&gt; *LIST NOKOS INDONESIA*
+- Server #3425 Harga : 3.300rb
+- Server #3461 Harga : 3.300rb
+- Server #3178 Harga : 3.400rb
+- Server #1329 Harga : 3.400rb
+- Server #3455 Harga : 3.400rb
+- Server #3267 Harga : 3.400rb
+- Server #3448 Harga : 3.400rb
+- Server #3417 Harga : 3.400rb
+- Server #3500 Harga : 3.400rb
+- Server #3334 Harga : 3.500rb
+- Server #3168 Harga : 3.500rb
+- Server #3061 Harga : 3.700rb
+- Server #3327 Harga : 3.700rb
+- Server #3289 Harga : 3.700rb
+- Server #3333 Harga : 3.800rb
+- Server #3479 Harga : 3.900rb
+- Server #3029 Harga : 4.000rb
+- Server #1170 Harga : 4.100rb
+- Server #3468 Harga : 4.500rb
+- Server #3492 Harga : 4.500rb
+- Server #3435 Harga : 4.700rb
+- Server #3499 Harga : 4.800rb
+- Server #3457 Harga : 4.800rb
+- Server #3450 Harga : 4.900rb
+- Server #3537 Harga : 5.300rb
+- Server #2878 Harga : 5.300rb
+- Server #3345 Harga : 5.400rb
+- Server #3451 Harga : 5.700rb
+- Server #3530 Harga : 5.700rb
+- Server #2368 Harga : 5.900rb
+- Server #2739 Harga : 6.000rb
+- Server #2272 Harga : 6.200rb
+- Server #3406 Harga : 6.200rb
+- Server #3187 Harga : 7.100rb
+- Server #3483 Harga : 7.700rb
+- Server #3001 Harga : 8.000rb
+- Server #Yorr   Harga : 9.100rb
+- Server #3330 Harga : 9.100rb
+- Server #3370 Harga : 10.000rb
+- Server #3546 Harga : 10.700rb
+- Server #2295 Harga : 10.800rb
+- Server #2263 Harga : 10.900rb
+- Server #3459 Harga : 10.900rb
+- Server #3459 Harga : 10.900rb
+- Server #3193 Harga : 11.000rb
+- Server #54      Harga : 12.300rb
+- Server #3502 Harga : 16.200rb
+- Server #2738 Harga : 16.800rb
+- Server #3487 Harga : 17.800rb
+- Server #3532 Harga : 18.000rb
+- Server #3478 Harga : 18.000rb
+- Server #3521 Harga : 18.000rb
+- Server #Yorr   Harga : 18.000rb
+- Server #Yorr   Harga : 18.000rb
+- Server #2920 Harga : 18.000rb
+- Server #3559 Harga : 18.000rb
+- Server #3529 Harga : 18.000rb
+- Server #3542 Harga : 18.000rb
+- Server #3522 Harga : 18.000rb
+- Server #3524 Harga : 18.000rb
+- Server #Yorr   Harga : 18.000rb
+- Server #3553 Harga : 18.000rb
+- Server #3509 Harga : 18.000rb
+- Server #3516 Harga : 18.000rb
+⚠️ *PERINGATAN*
+~ nomor ku hanya ini yaa yang asli hanya dibawah sebagai berikut 👇
+👤 *NOMOR YORROFFC*
+<a href="https://wa.me/6283844183164?text=*HALO+KAK+YORR+AKU+MAU+BELI+NOKOSNYA*">https://wa.me/6283844183164?text=*HALO+KAK+YORR+AKU+MAU+BELI+NOKOSNYA*</a>  nomor ku *REAL*
+🎫 *CODE PROMO*
+YORR3Z5T
+📂  *PRODUK LAINNYA*
+<a href="https://lynk.id/yorrdev">lynk.id/yorrdev</a>
+⚕️ *TELEGRAM/BOT*
+<a href="https://t.me/YorrMD">t.me/YorrMD</a> <a href="https://t.me/YorrOfficialShop_bot">t.me/YorrOfficialShop_bot</a>
+🔗 *TESTIMONI YORROFFC*
+<a href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17">https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17</a>
+🌐 *WEBSITE MEDIA*
+<a href="https://msha.ke/yorrofficialhq">https://msha.ke/yorrofficialhq</a>
+📚 *SCRIPT UTAMA*
+<a href="https://www.mediafire.com/file/g49q5esnkdfpjqi/%25C2%25A9_YorrMD.zip/file">https://www.mediafire.com/file/g49q5esnkdfpjqi/%25C2%25A9_YorrMD.zip/file</a>
+☘️ *CHANNEL YORR COMMUNITY*
+<a href="https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s">https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s</a>
+&gt; YorrOffc</pre>
+<a class="btn" href="https://wa.me/6283844183164?text=HALO+KAK+YORR+AKU+MAU+BELI+NOKOSNYA">📲 Beli Nokos</a>
+</div>
+
 </body>
 </html>
