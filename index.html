@@ -356,6 +356,19 @@ for(let i=0;i<25;i++){
   document.body.appendChild(p);
 }
 </script>
+<script>
+document.documentElement.style.background = "url('https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1080&auto=format&fit=crop') center/cover fixed";
+document.body.style.background = "transparent";
+
+document.querySelectorAll(".box").forEach(k => {
+  k.style.position = "relative";
+  k.style.zIndex = "2";
+  k.style.background = "rgba(0,0,0,0.55)";
+});
+
+const ts = document.getElementById("tombolsuara");
+if(ts) ts.style.display = "none";
+</script>
 </body>
 <!-- sakura -->
 </html>
