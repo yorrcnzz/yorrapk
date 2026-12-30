@@ -389,6 +389,21 @@ k.style.display=k.textContent.toLowerCase().includes(kata)?"":"none";
 });
 });
 </script>
+<script>
+const s=document.createElement("input");
+s.placeholder="Cari panel / nokos...";
+s.style="position:sticky;top:10px;width:100%;padding:14px;border-radius:12px;border:1px solid #8b2eff;background:#170d2b;color:white;margin-bottom:20px;z-index:9";
+document.body.prepend(s);
+s.oninput=()=>{
+const q=s.value.toLowerCase();
+document.querySelectorAll(".btn").forEach(b=>{
+const p=b.previousElementSibling;
+const cocok=(b.textContent+" "+(p?p.textContent:"")).toLowerCase().includes(q);
+b.style.display=cocok?"block":"none";
+if(p)p.style.display=cocok?"block":"none";
+});
+};
+</script>
 </body>
 <!-- sakura -->
 </html>
