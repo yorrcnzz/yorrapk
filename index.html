@@ -369,6 +369,26 @@ document.querySelectorAll(".box").forEach(k => {
 const ts = document.getElementById("tombolsuara");
 if(ts) ts.style.display = "none";
 </script>
+<script>
+document.querySelectorAll(".box").forEach(k=>{
+k.style.position="relative";
+k.style.zIndex="2";
+k.style.background="rgba(0,0,0,0.55)";
+});
+const ts=document.getElementById("tombolsuara");
+if(ts)ts.style.display="none";
+const boxPertama=document.querySelector(".box");
+const cari=document.createElement("input");
+cari.placeholder="🔍 Cari produk...";
+cari.style.cssText="display:block;width:90%;max-width:400px;margin:15px auto;padding:12px;border-radius:25px;border:none;outline:none;text-align:center;font-size:16px;position:relative;z-index:5;background:rgba(255,255,255,0.9)";
+boxPertama.parentNode.insertBefore(cari,boxPertama);
+cari.addEventListener("input",()=>{
+const kata=cari.value.toLowerCase();
+document.querySelectorAll(".box").forEach(k=>{
+k.style.display=k.textContent.toLowerCase().includes(kata)?"":"none";
+});
+});
+</script>
 </body>
 <!-- sakura -->
 </html>
